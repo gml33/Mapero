@@ -1022,9 +1022,15 @@ public class MainActivity extends AppCompatActivity implements WifiScanner.Liste
                 if (!dir.exists()) {
                     dir.mkdirs();
                 }
+                // Se exporta lo mismo que muestra el mapa: los filtros de tipo,
+                // banda, señal y redes ocultas, pero no el recorte por zoom.
+                java.util.List<WifiApSummary> visibles = new java.util.ArrayList<>();
+                for (WifiApSummary ap : aps) {
+                    if (matchesFilters(ap)) visibles.add(ap);
+                }
                 File file = (type == ExportType.CSV)
-                        ? Exporter.toCsv(dir, aps)
-                        : Exporter.toKml(dir, aps);
+                        ? Exporter.toCsv(dir, visibles)
+                        : Exporter.toKml(dir, visibles);
                 runOnUiThread(() -> share(file));
             } catch (Exception e) {
                 runOnUiThread(() -> Toast.makeText(this,

@@ -1,6 +1,6 @@
 # Arquitectura
 
-WifiMapper es una app Android clásica (Java + XML Views). Este documento describe sus componentes, el flujo de datos y las decisiones de diseño.
+Mapero es una app Android clásica (Java + XML Views). Este documento describe sus componentes, el flujo de datos y las decisiones de diseño.
 
 ## Vista general
 

@@ -53,6 +53,17 @@ docker compose up -d --build
 
 Para detener: `docker compose down` (con `-v` borra también el volumen de datos).
 
+## Datos de demo
+
+Para ver el mapa con datos sin salir a caminar:
+
+```bash
+npm run seed:demo                          # local
+docker compose exec web npm run seed:demo  # con Docker, desde la raíz
+```
+
+Crea `demo-ana`, `demo-bruno` y `demo-caro` (contraseña `demo-mapero`) con recorridos por el centro de Posadas y redes inventadas. Correrlo de nuevo reemplaza solo las mediciones de esos tres usuarios y renueva las fechas.
+
 ## Panel de administración
 - Web en **`/admin`**: estadísticas, usuarios (rol/borrado), mediciones y configuración del sistema.
 - Acceso restringido al **rol admin**. Definí el primer administrador con la variable `ADMIN_USER` (debe ser un usuario ya registrado); su rol se marca `admin` al arrancar, **solo si la base no tiene ningún admin todavía**.

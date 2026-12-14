@@ -5,7 +5,7 @@ Gracias por tu interés en mejorar Mapero.
 ## Antes de abrir un cambio
 
 - Buscá issues existentes y describí el problema o la propuesta.
-- No incluy credenciales, datos personales, SSID/BSSID reales ni coordenadas GPS reales en commits, tests o capturas.
+- No incluyas credenciales, datos personales, SSID/BSSID reales ni coordenadas GPS reales en commits, tests o capturas.
 - Mantené los cambios acotados y actualizá la documentación cuando corresponda.
 
 ## Validación local

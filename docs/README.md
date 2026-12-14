@@ -1,4 +1,4 @@
-# Documentación de WifiMapper
+# Documentación de Mapero
 
 - [arquitectura.md](arquitectura.md) — componentes, flujo de datos y decisiones de diseño.
 - [agregacion.md](agregacion.md) — agrupación por red, trilateración y escaneo adaptativo.

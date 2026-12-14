@@ -33,8 +33,10 @@ public final class Exporter {
 
         public boolean matches(WifiApSummary ap) {
             // Seguridad (tri-estado)
-            if (filterType == 1 && ap.open != true) return false;
-            if (filterType == 2 && ap.open != false) return false;
+            // Boolean.TRUE.equals y no `ap.open != true`: con open en null eso
+            // desempaqueta el Boolean y tira NullPointerException.
+            if (filterType == 1 && !Boolean.TRUE.equals(ap.open)) return false;
+            if (filterType == 2 && !Boolean.FALSE.equals(ap.open)) return false;
             if (filterType == 3 && ap.open != null) return false;
 
             // Banda
@@ -63,7 +65,7 @@ public final class Exporter {
     }
 
     public static File toCsv(File dir, List<WifiApSummary> aps, Filters filters) throws IOException {
-        File file = new File(dir, "wifimapper.csv");
+        File file = new File(dir, "mapero.csv");
         StringBuilder sb = new StringBuilder();
         sb.append("bssid,ssid,latitude,longitude,rssi_dbm,frequency,samples\n");
         for (WifiApSummary ap : aps) {
@@ -72,19 +74,20 @@ public final class Exporter {
               .append(csv(ap.ssid)).append(',')
               .append(ap.avgLatitude).append(',')
               .append(ap.avgLongitude).append(',')
-              .append(String.format(Locale.ROOT, "%.1f", ap.avgRssi)).append(",-\n")
-              .append(ap.samples).append("\n");
+              .append(String.format(Locale.ROOT, "%.1f", ap.avgRssi)).append(',')
+              .append(',')   // frequency: el resumen agregado no la guarda
+              .append(ap.samples).append('\n');
         }
-        write(dir, "wifimapper.csv", sb.toString());
+        write(dir, "mapero.csv", sb.toString());
         return file;
     }
 
     public static File toKml(File dir, List<WifiApSummary> aps, Filters filters) throws IOException {
-        File file = new File(dir, "wifimapper.kml");
+        File file = new File(dir, "mapero.kml");
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
           .append("<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n")
-          .append("<Document><name>WifiMapper</name>\n");
+          .append("<Document><name>Mapero</name>\n");
         for (WifiApSummary ap : aps) {
             if (!filters.matches(ap)) continue;
             String name = ap.ssid != null && !ap.ssid.isEmpty() ? ap.ssid : ap.bssid;
@@ -98,7 +101,7 @@ public final class Exporter {
               .append("</Placemark>\n");
         }
         sb.append("</Document></kml>\n");
-        write(dir, "wifimapper.kml", sb.toString());
+        write(dir, "mapero.kml", sb.toString());
         return file;
     }
 
@@ -126,7 +129,8 @@ public final class Exporter {
 
     private static String esc(String value) {
         if (value == null) return "";
-        return value.replace("&", "&").replace("<", "<")
-                .replace(">", ">");
+        // El & va primero, si no se escaparían de nuevo los que agregan < y >.
+        return value.replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;");
     }
 }

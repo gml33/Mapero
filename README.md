@@ -85,9 +85,16 @@ En el servidor hay tests del anti-cheat, de los filtros, de la caché, del lími
 
 ## Lo que falta
 
-- Firmar la versión release y publicarla en Play Store. Los pasos están en [`ROADMAP.md`](ROADMAP.md).
-- Mostrar en la app cuándo fue la última sincronización.
-- Capturas de la app en este README.
+En el código no quedó nada a medio hacer. Lo pendiente es esto, más o menos en orden:
+
+1. **Capturas de la app** en este README.
+2. **Publicar en Play Store.** Falta configurar la firma de release, armar el AAB y completar la ficha: ícono adaptativo, imagen destacada, capturas y una página con la política de privacidad.
+3. **Mostrar en la app cuándo fue la última sincronización.** La web ya muestra la fecha de la última actualización.
+4. **API:** el detalle de una red y paginar la lista de redes.
+5. **Panel:** desactivar usuarios en vez de borrarlos, un registro de auditoría y un botón para recalcular territorios.
+6. **Juego:** una forma de reconquistar celdas y ver los frentes entre jugadores en las celdas vecinas.
+
+Hay ideas más grandes sin fecha (login con Google, un plan Pro y un modo para mapear navegando, sin WiFi). Están con más detalle en [`ROADMAP.md`](ROADMAP.md).
 
 ## Si algo no anda
 
